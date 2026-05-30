@@ -8,7 +8,6 @@
 
 import UIKit
 import CoreData
-import SwiftHelpers
 
 final class FoodListViewController: UIViewController {
 
@@ -75,7 +74,7 @@ final class FoodListViewController: UIViewController {
         navigationController?.setNavigationBarHidden(false, animated: true)
     }
 
-    func backBtnClicked(_ sender: UIButton) {
+    @objc func backBtnClicked(_ sender: UIButton) {
         let _ = navigationController?.popViewController(animated: true)
     }
 
@@ -176,10 +175,6 @@ extension FoodListViewController: UITableViewDelegate {
         let detail = FoodDetailViewController()
         detail.food = food
         navigationController?.show(detail, sender: nil)
-        
-        if let name = food.name {
-            Analytics.instance.trackViewFood(name, from: "category")
-        }
     }
 }
 

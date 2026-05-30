@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 
 final class FoodCell: SHCommonInitTableViewCell {
     static let reuseIdentifier = "FoodCell"
@@ -20,7 +19,7 @@ final class FoodCell: SHCommonInitTableViewCell {
 
         selectionStyle = .none
 
-        foodLbl.font = UIFont.systemFont(ofSize: 18, weight: UIFontWeightMedium)
+        foodLbl.font = UIFont.systemFont(ofSize: 18, weight: .medium)
 
         contentView.addSubview(iconImageView)
         contentView.addSubview(foodLbl)

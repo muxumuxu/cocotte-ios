@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 
 final class CategoryCell: SHCommonInitCollectionViewCell {
 
@@ -22,7 +21,7 @@ final class CategoryCell: SHCommonInitCollectionViewCell {
         categoryImageView.contentMode = .center
         addSubview(categoryImageView)
 
-        categoryTitleLbl.font = UIFont.systemFont(ofSize: 13, weight: UIFontWeightMedium)
+        categoryTitleLbl.font = UIFont.systemFont(ofSize: 13, weight: .medium)
         categoryTitleLbl.textColor = UIColor.appGrayColor()
         categoryTitleLbl.numberOfLines = 0
         addSubview(categoryTitleLbl)

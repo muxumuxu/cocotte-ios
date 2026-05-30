@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 
 final class FoodFooterView: SHCommonInitView {
     private let separatorView = UIView()

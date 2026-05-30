@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 
 final class FavEmptyView: SHCommonInitView {
 
@@ -26,7 +25,7 @@ final class FavEmptyView: SHCommonInitView {
         titleLbl.numberOfLines = 0
         titleLbl.textAlignment = .center
         titleLbl.text = "Retrouvez ici les aliments que vous avez ajouté en favoris."
-        titleLbl.font = UIFont.systemFont(ofSize: 18, weight: UIFontWeightMedium)
+        titleLbl.font = UIFont.systemFont(ofSize: 18, weight: .medium)
         addSubview(titleLbl)
 
         titleLbl.snp.makeConstraints {

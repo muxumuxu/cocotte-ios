@@ -8,7 +8,6 @@
 
 import Foundation
 import CoreData
-import SwiftHelpers
 
 final class FoodCategory: NSManagedObject, NamedEntity {
     static let entityName = "FoodCategory"

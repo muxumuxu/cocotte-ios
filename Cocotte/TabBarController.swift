@@ -39,23 +39,16 @@ final class TabBarController: UITabBarController, TabBarViewDelegate {
         let url = URL(string: iTunesLink)!
         let activityView = UIActivityViewController(activityItems: [activityProvider, url], applicationActivities: nil)
         activityView.excludedActivityTypes = [
-            UIActivityType.addToReadingList,
-            UIActivityType.airDrop,
-            UIActivityType.assignToContact,
-            UIActivityType.openInIBooks,
-            UIActivityType.postToFlickr,
-            UIActivityType.postToVimeo,
-            UIActivityType.postToWeibo,
-            UIActivityType.saveToCameraRoll
+            .addToReadingList,
+            .airDrop,
+            .assignToContact,
+            .openInIBooks,
+            .postToFlickr,
+            .postToVimeo,
+            .postToWeibo,
+            .saveToCameraRoll
         ]
-        activityView.completionWithItemsHandler = { activityType, completed, returnedItems, activityError in
-            if  let foodName = food.name,
-                let categoryName = food.foodCategory?.name,
-                let activityName = activityType, completed {
-                Analytics.instance.trackShare(foodName, category: categoryName, media: activityName.rawValue)
-            }
-        }
-        
+
         present(activityView, animated: true)
     }
     
@@ -81,14 +74,14 @@ final class TabBarController: UITabBarController, TabBarViewDelegate {
             // Try googlemail://
             let googleMail = "googlemail://co?subject=\(encodedSubject)&to=\(encodedEmail)"
             if let url = URL(string: googleMail), UIApplication.shared.canOpenURL(url) {
-                UIApplication.shared.openURL(url)
+                UIApplication.shared.open(url)
                 return
             }
             
             // Try inbox-gmail://
             let inbox = "inbox-gmail://co?subject=\(encodedSubject)&to=\(encodedEmail)"
             if let url = URL(string: inbox), UIApplication.shared.canOpenURL(url) {
-                UIApplication.shared.openURL(url)
+                UIApplication.shared.open(url)
                 return
             }
         }

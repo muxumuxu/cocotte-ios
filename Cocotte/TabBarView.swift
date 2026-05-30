@@ -7,9 +7,8 @@
 //
 
 import UIKit
-import SwiftHelpers
 
-protocol TabBarViewDelegate: class {
+protocol TabBarViewDelegate: AnyObject {
     func tabBarView(_ tabBarView: TabBarView, didSelectIndex index: Int)
     func tabBarView(_ tabBarView: TabBarView, didShare food: Food)
     func tabBarView(_ tabBarView: TabBarView, didReport food: Food)
@@ -107,7 +106,7 @@ final class TabBarView: SHCommonInitView {
     func configureForGlobalIcons(animated: Bool = false) {
         food = nil
         
-        let configureStackView: (Void) -> Void = {
+        let configureStackView: () -> Void = {
             self.stackView.arrangedSubviews.each { $0.removeFromSuperview() }
             self.stackView.spacing = 67
             self.stackView.addArrangedSubview(self.searchBtn)
@@ -148,7 +147,7 @@ final class TabBarView: SHCommonInitView {
     
     // MARK: - Global actions
     
-    func tabBtnClicked(_ sender: UIButton) {
+    @objc func tabBtnClicked(_ sender: UIButton) {
         searchBtn.setImage(#imageLiteral(resourceName: "search_tab"), for: .normal)
         favBtn.setImage(#imageLiteral(resourceName: "fav_tab"), for: .normal)
         moreBtn.setImage(#imageLiteral(resourceName: "more_tab"), for: .normal)
@@ -169,7 +168,7 @@ final class TabBarView: SHCommonInitView {
     
     // MARK: - Food actions
     
-    func favBtnClicked(_ sender: UIButton) {
+    @objc func favBtnClicked(_ sender: UIButton) {
         guard let food = food else { return }
         let isFaving = food.favDate == nil
         if !isFaving {
@@ -179,17 +178,14 @@ final class TabBarView: SHCommonInitView {
         }
         try! food.managedObjectContext?.save()
         self.toolbarAddToFavBtn.setImage(food.favDate != nil ? #imageLiteral(resourceName: "food_fav_icon_selected") : #imageLiteral(resourceName: "food_fav_icon"), for: .normal)
-        if let foodName = food.name {
-            Analytics.instance.trackFav(foodName, fav: isFaving)
-        }
     }
-    
-    func shareBtnClicked(_ sender: UIButton) {
+
+    @objc func shareBtnClicked(_ sender: UIButton) {
         guard let food = food else { return }
         delegate?.tabBarView(self, didShare: food)
     }
-    
-    func reportBtnClicked(_ sender: UIButton) {
+
+    @objc func reportBtnClicked(_ sender: UIButton) {
         guard let food = food else { return }
         delegate?.tabBarView(self, didReport: food)
     }

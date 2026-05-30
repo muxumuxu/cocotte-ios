@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 import CoreData
 
 final class CategoryViewController: SHKeyboardViewController {
@@ -42,7 +41,7 @@ final class CategoryViewController: SHKeyboardViewController {
         view.addSubview(searchBarContainer)
 
         searchCancelBtn = UIButton(type: .system)
-        searchCancelBtn.titleLabel?.font = UIFont.systemFont(ofSize: 17, weight: UIFontWeightMedium)
+        searchCancelBtn.titleLabel?.font = UIFont.systemFont(ofSize: 17, weight: .medium)
         searchCancelBtn.setTitle(L("Annuler"), for: .normal)
         searchCancelBtn.setTitleColor(UIColor.appGrayColor(), for: .normal)
         searchCancelBtn.addTarget(self, action: #selector(CategoryViewController.cancelBtnClicked(_:)), for: .touchUpInside)
@@ -310,7 +309,7 @@ extension CategoryViewController: UISearchBarDelegate {
 
     fileprivate func updateTableViewWithResults(_ objectIds: [NSManagedObjectID]) {
         let ctx = CoreDataStack.shared.managedObjectContext
-        searchResults = objectIds.flatMap {
+        searchResults = objectIds.compactMap {
             ctx.object(with: $0) as? Food
         }
         searchTableView.reloadSections(IndexSet(integer: 0), with: .automatic)
@@ -369,7 +368,7 @@ extension CategoryViewController: UISearchBarDelegate {
         })
     }
 
-    func cancelBtnClicked(_ sender: UIButton) {
+    @objc func cancelBtnClicked(_ sender: UIButton) {
         if searchIsShown {
             searchBar.placeholder = "Rechercher un aliment"
             searchIsShown = false
@@ -388,10 +387,6 @@ extension CategoryViewController: UICollectionViewDelegate {
         let foodList = FoodListViewController()
         foodList.category = cat
         navigationController?.show(foodList, sender: nil)
-        
-        if let name = cat.name {
-            Analytics.instance.trackViewCategory(name)
-        }
     }
 }
 
@@ -494,11 +489,11 @@ extension CategoryViewController: UITableViewDataSource {
         let foodName = food.name ?? ""
         let attr = NSMutableAttributedString(string: foodName)
 
-        attr.addAttribute(NSFontAttributeName,
-                          value: UIFont.systemFont(ofSize: 18, weight: UIFontWeightMedium),
+        attr.addAttribute(.font,
+                          value: UIFont.systemFont(ofSize: 18, weight: .medium),
                           range: NSMakeRange(0, attr.length))
 
-        attr.addAttribute(NSForegroundColorAttributeName,
+        attr.addAttribute(.foregroundColor,
                           value: UIColor.black.withAlphaComponent(0.4),
                           range: NSRange(0..<attr.length))
 
@@ -507,7 +502,7 @@ extension CategoryViewController: UITableViewDataSource {
                                               options: [.diacriticInsensitive, .caseInsensitive],
                                               range: NSMakeRange(0, attr.length), locale: Locale.current)
         if range.location != NSNotFound {
-            attr.addAttribute(NSForegroundColorAttributeName, value: UIColor.black, range: range)
+            attr.addAttribute(.foregroundColor, value: UIColor.black, range: range)
         }
 
         return attr
@@ -525,10 +520,6 @@ extension CategoryViewController: UITableViewDelegate {
         let foodController = FoodDetailViewController()
         foodController.food = food
         navigationController?.show(foodController, sender: nil)
-        
-        if let name = food.name {
-            Analytics.instance.trackViewFood(name, from: "search", searchPattern: searchBar.text)
-        }
     }
 }
 

@@ -8,7 +8,6 @@
 
 import Foundation
 import CoreData
-import SwiftHelpers
 
 extension NamedEntity where Self: NSFetchRequestResult {
     static func find(by id: Int, inContext context: NSManagedObjectContext) throws -> Self? {

@@ -7,9 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
-import Alamofire
-import SwiftyJSON
 import CoreData
 
 final class ImportOperation: SHOperation {
@@ -19,100 +16,100 @@ final class ImportOperation: SHOperation {
     fileprivate var baseURL = "https://pregnant-foods.herokuapp.com/foods.json"
 
     fileprivate let importContext: NSManagedObjectContext
-    fileprivate let networkManager: SessionManager
+    fileprivate let session: URLSession
 
     override init() {
         importContext = NSManagedObjectContext(concurrencyType: .privateQueueConcurrencyType)
         importContext.parent = CoreDataStack.shared.managedObjectContext
 
-        let config = URLSession.shared.configuration
+        let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 5
-        networkManager = SessionManager(configuration: config)
+        session = URLSession(configuration: config)
     }
 
     override func execute() {
-        networkManager.request(baseURL).responseJSON { (res) in
+        guard let url = URL(string: baseURL) else {
+            finish()
+            return
+        }
+
+        let task = session.dataTask(with: url) { [weak self] data, _, error in
+            guard let self = self else { return }
+
             defer {
                 self.finish()
             }
 
-            guard let value = res.result.value else {
-                self.error = res.result.error as NSError?
+            guard let data = data else {
+                self.error = error as NSError?
                 return
             }
 
             self.importContext.performAndWait {
-                let json = JSON(value)
-                if let jsonFoods = json.array {
-
-                    do {
-
-                        var foods = [Food]()
-                        for jsonFood in jsonFoods {
-                            if let id = jsonFood["id"].int {
-                                let food: Food
-                                if let local = try Food.find(by: id, inContext: self.importContext) {
-                                    food = local
-                                } else {
-                                    food = Food.insertEntity(inContext: self.importContext)
-                                }
-                                food.id = NSNumber(value: id)
-                                food.name = jsonFood["name"].string
-                                food.danger = jsonFood["danger"].string
-
-                                let jsonCategory = jsonFood["category"]
-                                if let categoryId = jsonCategory["id"].int {
-                                    let cat = try self.findOrCreateCategory(categoryId)
-                                    cat.id = NSNumber(value: categoryId)
-                                    cat.name = jsonCategory["name"].string
-                                    cat.order = jsonCategory["order"].int.flatMap { NSNumber(value: $0) }
-                                    cat.image = jsonCategory["image"].string
-                                    food.foodCategory = cat
-                                }
-
-                                let jsonRisk = jsonFood["risk"]
-                                if let riskId = jsonRisk["id"].int {
-                                    let risk = try self.findOrCreateRisk(riskId)
-                                    risk.id = NSNumber(value: riskId)
-                                    risk.name = jsonRisk["name"].string
-                                    risk.url = jsonRisk["url"].string
-                                    food.risk = risk
-                                }
-
-                                food.url = jsonFood["url"].string
-                                food.info = jsonFood["info"].string
-                                foods.append(food)
-                            }
-                        }
-
-                        try self.saveContext()
-
-                    } catch let err as NSError {
-                        self.error = err
-                    }
+                do {
+                    let object = try JSONSerialization.jsonObject(with: data)
+                    guard let jsonFoods = object as? [[String: Any]] else { return }
+                    try self.importFoods(jsonFoods, into: self.importContext)
+                    try self.saveContext()
+                } catch let err as NSError {
+                    self.error = err
                 }
             }
         }
+        task.resume()
     }
 
-    fileprivate func findOrCreateCategory(_ categoryId: Int) throws -> FoodCategory {
-        let cat: FoodCategory
-        if let local = try FoodCategory.find(by: categoryId, inContext: self.importContext) {
-            cat = local
-        } else {
-            cat = FoodCategory.insertEntity(inContext: self.importContext)
+    /// Parses an array of food dictionaries into managed `Food` objects.
+    func importFoods(_ jsonFoods: [[String: Any]], into context: NSManagedObjectContext) throws {
+        for jsonFood in jsonFoods {
+            guard let id = jsonFood["id"] as? Int else { continue }
+
+            let food: Food
+            if let local = try Food.find(by: id, inContext: context) {
+                food = local
+            } else {
+                food = Food.insertEntity(inContext: context)
+            }
+            food.id = NSNumber(value: id)
+            food.name = jsonFood["name"] as? String
+            food.danger = jsonFood["danger"] as? String
+
+            if let jsonCategory = jsonFood["category"] as? [String: Any],
+               let categoryId = jsonCategory["id"] as? Int {
+                let cat = try findOrCreateCategory(categoryId, in: context)
+                cat.id = NSNumber(value: categoryId)
+                cat.name = jsonCategory["name"] as? String
+                cat.order = (jsonCategory["order"] as? Int).map { NSNumber(value: $0) }
+                cat.image = jsonCategory["image"] as? String
+                food.foodCategory = cat
+            }
+
+            if let jsonRisk = jsonFood["risk"] as? [String: Any],
+               let riskId = jsonRisk["id"] as? Int {
+                let risk = try findOrCreateRisk(riskId, in: context)
+                risk.id = NSNumber(value: riskId)
+                risk.name = jsonRisk["name"] as? String
+                risk.url = jsonRisk["url"] as? String
+                food.risk = risk
+            }
+
+            food.url = jsonFood["url"] as? String
+            food.info = jsonFood["info"] as? String
         }
-        return cat
     }
 
-    fileprivate func findOrCreateRisk(_ riskId: Int) throws -> Risk {
-        let risk: Risk
-        if let local = try Risk.find(by: riskId, inContext: self.importContext) {
-            risk = local
-        } else {
-            risk = Risk.insertEntity(inContext: self.importContext)
+    fileprivate func findOrCreateCategory(_ categoryId: Int, in context: NSManagedObjectContext) throws -> FoodCategory {
+        if let local = try FoodCategory.find(by: categoryId, inContext: context) {
+            return local
         }
-        return risk
+        return FoodCategory.insertEntity(inContext: context)
+    }
+
+    fileprivate func findOrCreateRisk(_ riskId: Int, in context: NSManagedObjectContext) throws -> Risk {
+        if let local = try Risk.find(by: riskId, inContext: context) {
+            return local
+        }
+        return Risk.insertEntity(inContext: context)
     }
 
     fileprivate func saveContext() throws {

@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 import SafariServices
 
 final class FoodDetailViewController: UIViewController {
@@ -80,7 +79,7 @@ final class FoodDetailViewController: UIViewController {
         }
     }
     
-    func backBtnClicked(_ sender: UIButton) {
+    @objc func backBtnClicked(_ sender: UIButton) {
         _ = navigationController?.popViewController(animated: true)
     }
     

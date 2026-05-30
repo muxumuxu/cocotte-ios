@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 
 protocol FoodInfoViewDelegate {
     func foodInfoView(view: FoodInfoView, didSelect food: Food)
@@ -39,7 +38,7 @@ final class FoodInfoView: SHCommonInitView {
         addSubview(contentLbl)
         addSubview(moreBtn)
         
-        titleLbl.font = .systemFont(ofSize: 18, weight: UIFontWeightMedium)
+        titleLbl.font = .systemFont(ofSize: 18, weight: .medium)
         titleLbl.text = "Information"
         
         contentLbl.font = .systemFont(ofSize: 18)
@@ -60,7 +59,7 @@ final class FoodInfoView: SHCommonInitView {
         contentLbl.preferredMaxLayoutWidth = bounds.size.width
     }
     
-    func moreBtnClicked(_ sender: UIButton) {
+    @objc func moreBtnClicked(_ sender: UIButton) {
         guard let food = food else { return }
         delegate?.foodInfoView(view: self, didSelect: food)
     }

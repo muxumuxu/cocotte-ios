@@ -7,9 +7,8 @@
 //
 
 import UIKit
-import SwiftHelpers
 
-protocol RiskViewDelegate: class {
+protocol RiskViewDelegate: AnyObject {
     func riskView(view: RiskView, didSelect food: Food)
 }
 
@@ -45,7 +44,7 @@ final class RiskView: SHCommonInitView {
         addSubview(contentBtn)
         
         titleLbl.textColor = .black
-        titleLbl.font = .systemFont(ofSize: 18, weight: UIFontWeightMedium)
+        titleLbl.font = .systemFont(ofSize: 18, weight: .medium)
         titleLbl.text = "Risque"
         
         contentBtn.titleLabel?.font = .systemFont(ofSize: 18)
@@ -55,7 +54,7 @@ final class RiskView: SHCommonInitView {
         configureLayoutConstraints()
     }
     
-    func riskBtnClicked(_ sender: UIButton) {
+    @objc func riskBtnClicked(_ sender: UIButton) {
         guard let food = food else { return }
         delegate?.riskView(view: self, didSelect: food)
     }

@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 import MessageUI
 import SafariServices
 
@@ -112,7 +111,7 @@ extension MoreViewController: UITableViewDataSource {
         headerView.backgroundColor = UIColor.white
         let titleLbl = UILabel()
         titleLbl.textColor = UIColor.appGrayColor()
-        titleLbl.font = UIFont.systemFont(ofSize: 13, weight: UIFontWeightMedium)
+        titleLbl.font = UIFont.systemFont(ofSize: 13, weight: .medium)
         titleLbl.text = sections[section].name
         headerView.addSubview(titleLbl)
         titleLbl.snp.makeConstraints {
@@ -137,7 +136,7 @@ extension MoreViewController: UITableViewDelegate {
             sendContactUsMail()
         case .rate:
             if let url = URL(string: iTunesLink) {
-                UIApplication.shared.openURL(url)
+                UIApplication.shared.open(url)
             }
         case .share:
             if let url = URL(string: iTunesLink) {
@@ -167,13 +166,13 @@ extension MoreViewController: UITableViewDelegate {
             // Try googlemail://
             let googleMail = "googlemail://co?to=\(encodedEmail)"
             if let url = URL(string: googleMail), UIApplication.shared.canOpenURL(url) {
-                UIApplication.shared.openURL(url)
+                UIApplication.shared.open(url)
                 return
             }
             // Try inbox-gmail://
             let inbox = "inbox-gmail://co?to=\(encodedEmail)"
             if let url = URL(string: inbox), UIApplication.shared.canOpenURL(url) {
-                UIApplication.shared.openURL(url)
+                UIApplication.shared.open(url)
                 return
             }
         }

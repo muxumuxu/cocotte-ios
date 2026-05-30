@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		581443771EF6CB0D001152D0 /* FilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 581443761EF6CB0D001152D0 /* FilterView.swift */; };
-		5819453F1EBA8B8700669CFA /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5819453E1EBA8B8700669CFA /* Analytics.swift */; };
+		AAAA000000000000000000A2 /* SwiftHelpersCompat.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAA000000000000000000A1 /* SwiftHelpersCompat.swift */; };
 		58379FF61D7352D900584206 /* LocalImportOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58379FF51D7352D900584206 /* LocalImportOperation.swift */; };
 		5841509B1D61C36100866210 /* CategoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5841509A1D61C36100866210 /* CategoryCell.swift */; };
 		5841509F1D61D9CF00866210 /* StyleSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5841509E1D61D9CF00866210 /* StyleSheet.swift */; };
@@ -48,7 +48,7 @@
 		09F78E653551581B4A8A4C6B /* Pods-Cocotte.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Cocotte.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Cocotte/Pods-Cocotte.debug.xcconfig"; sourceTree = "<group>"; };
 		31DC1BB657681A11B47BA9E1 /* Pods-Cocotte.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Cocotte.release.xcconfig"; path = "Pods/Target Support Files/Pods-Cocotte/Pods-Cocotte.release.xcconfig"; sourceTree = "<group>"; };
 		581443761EF6CB0D001152D0 /* FilterView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FilterView.swift; sourceTree = "<group>"; };
-		5819453E1EBA8B8700669CFA /* Analytics.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
+		AAAA000000000000000000A1 /* SwiftHelpersCompat.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwiftHelpersCompat.swift; sourceTree = "<group>"; };
 		58227B081F20C0BD00369D6F /* Cocotte.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Cocotte.entitlements; sourceTree = "<group>"; };
 		58379FF51D7352D900584206 /* LocalImportOperation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LocalImportOperation.swift; sourceTree = "<group>"; };
 		5841509A1D61C36100866210 /* CategoryCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CategoryCell.swift; sourceTree = "<group>"; };
@@ -198,7 +198,7 @@
 			children = (
 				58227B081F20C0BD00369D6F /* Cocotte.entitlements */,
 				58816A071D61AEBD00A339A1 /* AppDelegate.swift */,
-				5819453E1EBA8B8700669CFA /* Analytics.swift */,
+				AAAA000000000000000000A1 /* SwiftHelpersCompat.swift */,
 				584150A21D61EAED00866210 /* Models */,
 				587E97711D70AFFC00494388 /* Controllers */,
 				5841509E1D61D9CF00866210 /* StyleSheet.swift */,
@@ -280,7 +280,6 @@
 				58816A021D61AEBD00A339A1 /* Resources */,
 				840801E553CCE220ABA7CF53 /* [CP] Embed Pods Frameworks */,
 				FCCCEF69C5F3D53FA7E21D0B /* [CP] Copy Pods Resources */,
-				584EF67C1D734326000E6F42 /* Fabric */,
 			);
 			buildRules = (
 			);
@@ -306,11 +305,6 @@
 						DevelopmentTeam = B58NS3SSSN;
 						LastSwiftMigration = 0820;
 						ProvisioningStyle = Automatic;
-						SystemCapabilities = {
-							com.apple.Push = {
-								enabled = 1;
-							};
-						};
 					};
 				};
 			};
@@ -363,20 +357,6 @@
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
-		};
-		584EF67C1D734326000E6F42 /* Fabric */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = Fabric;
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Fabric/run\" 1eae28d1e74276b776784b2e624fcafbe8be63d5 ba6ddef5d9aedbe90726d134beae9003786035d9528c15c59a784d82adc87e47";
 		};
 		840801E553CCE220ABA7CF53 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -440,7 +420,7 @@
 			files = (
 				584EF67B1D7316C5000E6F42 /* FavEmptyView.swift in Sources */,
 				58CA67511D707607006FEB50 /* FavListViewController.swift in Sources */,
-				5819453F1EBA8B8700669CFA /* Analytics.swift in Sources */,
+				AAAA000000000000000000A2 /* SwiftHelpersCompat.swift in Sources */,
 				587E976C1D707CA800494388 /* Helpers.swift in Sources */,
 				58CA67441D70461F006FEB50 /* MoreViewController.swift in Sources */,
 				58CA674B1D7060FE006FEB50 /* FoodNotFoundView.swift in Sources */,
@@ -533,12 +513,12 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 3.0;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -575,10 +555,10 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
-				SWIFT_VERSION = 3.0;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};

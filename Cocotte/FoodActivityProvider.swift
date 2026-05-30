@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 
 final class FoodActivityProvider: UIActivityItemProvider {
     var food: Food!
@@ -20,43 +19,38 @@ final class FoodActivityProvider: UIActivityItemProvider {
     static let oneToManyCareMessage = "Savez-vous qu'il faut faire attention à cet aliment pendant la grossesse ? 🙃"
     static let oneToManyAvoidMessage = "Savez-vous que cet aliment est dangereux pendant la grossesse ? 🙃"
     
-    override func activityViewController(_ activityViewController: UIActivityViewController, itemForActivityType activityType: UIActivityType) -> Any? {
+    override func activityViewController(_ activityViewController: UIActivityViewController, itemForActivityType activityType: UIActivity.ActivityType?) -> Any? {
         guard let type = food?.dangerType else { return nil }
-        
-        let status: String
+
+        let isSocial = activityType == .postToFacebook || activityType == .postToTwitter
+
         let message: String
-        
-        switch activityType {
-        case UIActivityType.postToFacebook, UIActivityType.postToTwitter:
+        if isSocial {
             switch type {
             case .good: message = FoodActivityProvider.oneToManyGoodMessage
             case .avoid: message = FoodActivityProvider.oneToManyAvoidMessage
             case .care: message = FoodActivityProvider.oneToManyCareMessage
             }
-        default:
+        } else {
             switch type {
             case .good: message = FoodActivityProvider.oneToOneGoodMessage
             case .avoid: message = FoodActivityProvider.oneToOneAvoidMessage
             case .care: message = FoodActivityProvider.oneToOneCareMessage
             }
         }
-        
+
+        let status: String
         switch type {
         case .good:     status = "✅ Autorisé"
         case .care:     status = "⚠️ Faire attention"
         case .avoid:    status = "⛔️ Dangereux"
         }
-        
+
         let foodName = food.name!.firstLetterCapitalization
-        switch activityType {
-        case UIActivityType.postToFacebook, UIActivityType.postToTwitter:
-            return "\(message)\n--\n\(foodName)\n\(status)\nPour voir plus d'aliments 🍉🍭🥑 :"
-        default:
-            return "\(message)\n--\n\(foodName)\n\(status)\nPour voir plus d'aliments 🍉🍭🥑 :"
-        }
+        return "\(message)\n--\n\(foodName)\n\(status)\nPour voir plus d'aliments 🍉🍭🥑 :"
     }
-    
-    override func activityViewController(_ activityViewController: UIActivityViewController, subjectForActivityType activityType: UIActivityType?) -> String {
+
+    override func activityViewController(_ activityViewController: UIActivityViewController, subjectForActivityType activityType: UIActivity.ActivityType?) -> String {
         return "alimentation grossesse"
     }
 }

@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 import CoreData
 
 final class FavListViewController: UIViewController {
@@ -90,7 +89,7 @@ final class FavListViewController: UIViewController {
     
     // MARK: - Sharing button
     
-    func shareBtnClicked(_ sender: UIButton) {
+    @objc func shareBtnClicked(_ sender: UIButton) {
         let favorites = fetchedResultsController.fetchedObjects ?? []
         guard !favorites.isEmpty else {
             let alert = UIAlertController(title: "Il n'y a rien à partager", message: "Commencer par ajouter des aliments à vos favoris", preferredStyle: .alert)
@@ -136,10 +135,10 @@ extension FavListViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
         return true
     }
-    func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCellEditingStyle {
+    func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
         return .delete
     }
-    func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCellEditingStyle, forRowAt indexPath: IndexPath) {
+    func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         let food = fetchedResultsController.object(at: indexPath)
         food.favDate = nil
         do {

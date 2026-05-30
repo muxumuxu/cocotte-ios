@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 
 final class FilterItem {
     var textValue: String?
@@ -27,7 +26,7 @@ final class FilterItem {
     }
 }
 
-protocol FilterViewDelegate: class {
+protocol FilterViewDelegate: AnyObject {
     func filter(view: FilterView, didSelect item: FilterItem)
 }
 
@@ -123,7 +122,7 @@ final class FilterView: SHCommonInitView {
         })
     }
     
-    func didPan(_ recognizer: UIPanGestureRecognizer) {
+    @objc func didPan(_ recognizer: UIPanGestureRecognizer) {
         guard let superView = recognizer.view?.superview else { return }
         
         // Check if we tap the anchor view
@@ -150,7 +149,7 @@ final class FilterView: SHCommonInitView {
                 }
             }
             
-            if let idx = itemsStackView.arrangedSubviews.index(of: nearestView) {
+            if let idx = itemsStackView.arrangedSubviews.firstIndex(of: nearestView) {
                 selectedIndex = idx
             }
             
@@ -166,7 +165,7 @@ final class FilterView: SHCommonInitView {
         }
     }
     
-    func didSelectItem(_ sender: UIButton) {
+    @objc func didSelectItem(_ sender: UIButton) {
         selectedIndex = sender.tag
     }
     

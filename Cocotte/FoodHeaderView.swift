@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 
 final class FoodHeaderView: SHCommonInitView {
     
@@ -25,7 +24,7 @@ final class FoodHeaderView: SHCommonInitView {
         leftContainerView.addSubview(nameLbl)
         leftContainerView.addSubview(statusIcon)
         leftContainerView.addSubview(statusLbl)
-        nameLbl.font = .systemFont(ofSize: 38, weight: UIFontWeightLight)
+        nameLbl.font = .systemFont(ofSize: 38, weight: .light)
         nameLbl.textColor = "2B2B2C".UIColor
         nameLbl.adjustsFontSizeToFitWidth = true
         statusLbl.font = .systemFont(ofSize: 18)

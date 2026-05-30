@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftHelpers
 
 final class FoodNotFoundView: SHCommonInitView {
 
@@ -16,7 +15,7 @@ final class FoodNotFoundView: SHCommonInitView {
     override func commonInit() {
         super.commonInit()
 
-        textLbl.font = UIFont.systemFont(ofSize: 18, weight: UIFontWeightMedium)
+        textLbl.font = UIFont.systemFont(ofSize: 18, weight: .medium)
         textLbl.numberOfLines = 0
         textLbl.text = "Your search - bi - did not match any aliments.\n\nSuggestions:\n\\u2022Make sure that all words are spelled correctly."
         addSubview(textLbl)
